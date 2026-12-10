@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.4](https://github.com/Andolyx/specto/compare/v1.1.3...v1.1.4) (2026-12-10)
+
+
+### Bug Fixes
+
+* point donate button at the new $5-$25 Stripe payment link ([0dd0b83](https://github.com/Andolyx/specto/commit/0dd0b83e0095a961f5caf50e0d5331b35472d0d7))
+* point donate button at the new $5-$25 Stripe payment link ([3d1ebef](https://github.com/Andolyx/specto/commit/3d1ebef7e0130380f1957500ff7bcf5f47972b64))
+
 ## [1.1.3](https://github.com/Andolyx/specto/compare/v1.1.2...v1.1.3) (2026-10-16)
 
 
