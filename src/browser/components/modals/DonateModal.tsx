@@ -14,7 +14,7 @@ import Section from "../Section";
 const allDonateButtons = [
   {
     name: "Stripe",
-    url: "https://buy.stripe.com/3cIbJ3gR50Nw7Mj3WfgQE00",
+    url: "https://buy.stripe.com/00w00l7gv2VE5EbfEXgQE01",
     icon: <IconBrandStripe size="1.5rem" strokeWidth={1.5} />,
   },
 ];
