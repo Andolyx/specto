@@ -22,52 +22,50 @@ import {
 } from "./modules/kick";
 
 async function refresh(withNotifications: boolean) {
-  let currentUser: HelixUser | null = null;
-
-  let followedStreams: HelixStream[] = [];
-  let filteredStreams: HelixStream[] = [];
-
-  let periodInMinutes = 1;
-
-  try {
-    const settings = await stores.settings.get();
-
-    periodInMinutes = settings.general.refreshInterval;
-
-    currentUser = await getCurrentUser();
-
-    if (currentUser) {
-      followedStreams = await getFollowedStreams();
-
-      for (const stream of followedStreams) {
-        stream.title = caseString(stream.title, settings.streams.titleCase);
-      }
-
-      filteredStreams = await filterMutedStreams(followedStreams);
-
-      if (withNotifications) {
-        sendStreamNotifications(await filterNewStreams(filteredStreams));
-      }
-    }
-  } catch (error) {
-    if (isUnauthorizedError(error)) {
-      await handleUnauthorized();
-
-      currentUser = null;
-    }
-  }
+  const settings = await stores.settings.get();
 
   browser.alarms.create("refresh", {
-    periodInMinutes,
+    periodInMinutes: settings.general.refreshInterval,
   });
 
-  refreshActionBadge(!!currentUser, filteredStreams.length);
+  if (navigator.onLine) {
+    let currentUser: HelixUser | null = null;
 
-  stores.currentUser.set(currentUser);
-  stores.followedStreams.set(followedStreams);
+    let followedStreams: HelixStream[] = [];
+    let filteredStreams: HelixStream[] = [];
+
+    try {
+      currentUser = await getCurrentUser();
+
+      if (currentUser) {
+        followedStreams = await getFollowedStreams();
+
+        for (const stream of followedStreams) {
+          stream.title = caseString(stream.title, settings.streams.titleCase);
+        }
+
+        filteredStreams = await filterMutedStreams(followedStreams);
+
+        if (withNotifications) {
+          sendStreamNotifications(await filterNewStreams(filteredStreams));
+        }
+      }
+    } catch (error) {
+      if (isUnauthorizedError(error)) {
+        await handleUnauthorized();
+
+        currentUser = null;
+      }
+    }
+
+    stores.currentUser.set(currentUser);
+    stores.followedStreams.set(followedStreams);
+
+    refreshActionBadge(!!currentUser, filteredStreams.length);
+  }
 }
 
-async function checkAlaram() {
+async function checkAlarm() {
   if (await browser.alarms.get("refresh")) {
     return;
   }
@@ -116,4 +114,4 @@ browser.cookies.onChanged.addListener(({ cookie }) => {
 
 stores.settings.onChange(() => refresh(false));
 
-checkAlaram();
+checkAlarm();
