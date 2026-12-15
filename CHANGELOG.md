@@ -5,10 +5,9 @@
 
 ### Bug Fixes
 
-* muted users ([3a46ea3](https://github.com/Andolyx/specto/commit/3a46ea3f54821adeb27746b693d5f48433555e6e)), closes [#253](https://github.com/Andolyx/specto/issues/253)
-* skip refresh when offline ([2f9da41](https://github.com/Andolyx/specto/commit/2f9da41aa0812c6558d0be5694acbf1200bbbf06)), closes [#252](https://github.com/Andolyx/specto/issues/252)
+* muted users ([3a46ea3](https://github.com/Andolyx/specto/commit/3a46ea3f54821adeb27746b693d5f48433555e6e)), closes [Gumbo#253](https://github.com/Seldszar/Gumbo/pull/253)
+* skip refresh when offline ([2f9da41](https://github.com/Andolyx/specto/commit/2f9da41aa0812c6558d0be5694acbf1200bbbf06)), closes [Gumbo#252](https://github.com/Seldszar/Gumbo/pull/252)
 * stream thumbnails rendering black on Kick ([6505305](https://github.com/Andolyx/specto/commit/6505305590fb3fb4c2e99ab848cf446ad09f84fd))
-* stream thumbnails rendering black on Kick ([3f769d4](https://github.com/Andolyx/specto/commit/3f769d49bfc03531cb9fd4011079b65c11561144))
 
 ## [1.1.4](https://github.com/Andolyx/specto/compare/v1.1.3...v1.1.4) (2026-12-10)
 
