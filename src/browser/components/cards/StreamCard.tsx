@@ -4,7 +4,7 @@ import tw, { styled } from "twin.macro";
 import { t, template } from "~/common/helpers";
 import { HelixStream } from "~/common/types";
 
-import { useClickAction, useNow } from "~/browser/hooks";
+import { useClickAction } from "~/browser/hooks";
 
 import Anchor from "../Anchor";
 import Card from "../Card";
@@ -70,25 +70,22 @@ function StreamCard(props: StreamCardProps) {
   const { stream } = props;
 
   const defaultAction = useClickAction(stream.userLogin);
-  const currentTime = useNow(60_000);
 
   const startDate = useMemo(
     () => (stream.startedAt ? new Date(stream.startedAt) : null),
     [stream.startedAt],
   );
 
-  const previewImage = useMemo(() => {
-    const url = new URL(
+  // Kick's thumbnail endpoint rejects unknown query parameters (a cache-busting `t` gets a 400),
+  // and it serves the image with a 60-second cache, so the URL is used as is.
+  const previewImage = useMemo(
+    () =>
       template(stream.thumbnailUrl, {
         "{height}": 54,
         "{width}": 96,
       }),
-    );
-
-    url.searchParams.set("t", String(currentTime.getTime()));
-
-    return url.href;
-  }, [currentTime, stream.thumbnailUrl]);
+    [stream.thumbnailUrl],
+  );
 
   return (
     <Anchor to={defaultAction}>
