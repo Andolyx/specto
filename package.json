@@ -57,6 +57,12 @@
     "typescript": "^5.1.6",
     "webpack-merge": "^5.9.0"
   },
+  "resolutions": {
+    "js-cookie": "^3.0.7",
+    "uuid": "^11.1.1",
+    "webpack-dev-server": "^5.2.6",
+    "websocket-driver": "^0.8.0"
+  },
   "babelMacros": {
     "twin": {
       "preset": "emotion"
