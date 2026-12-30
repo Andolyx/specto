@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.6](https://github.com/Andolyx/specto/compare/v1.1.5...v1.1.6) (2026-12-30)
+
+
+### Bug Fixes
+
+* update bundled libraries with security patches ([e87a8db](https://github.com/Andolyx/specto/commit/e87a8db02c309666a3a6b2c286029cb1f486b460))
+
 ## [1.1.5](https://github.com/Andolyx/specto/compare/v1.1.4...v1.1.5) (2026-12-15)
 
 
